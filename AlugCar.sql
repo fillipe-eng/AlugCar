@@ -1,0 +1,90 @@
+create database AlugCar;
+use AlugCar;
+
+/*CRIANDO O BD*/
+CREATE TABLE Proprietario(
+IdProp INT PRIMARY KEY AUTO_INCREMENT,
+Nome VARCHAR(60) NOT NULL,
+Email VARCHAR(45) NOT NULL,
+Senha VARCHAR(240) NOT NULL,
+CPF CHAR(11) NOT NULL,
+Endereco VARCHAR(35) NOT NULL,
+Tel VARCHAR(15) NOT NULL);
+
+CREATE TABLE Cliente(
+IdCliente INT PRIMARY KEY AUTO_INCREMENT,
+Nome VARCHAR(60) NOT NULL,
+Email VARCHAR(45) NOT NULL,
+Senha VARCHAR(240) NOT NULL,
+CPF CHAR(11) NOT NULL,
+Endereco VARCHAR(35) NOT NULL,
+Tel VARCHAR(15) NOT NULL);
+
+CREATE TABLE Carro(
+IdCarro INT PRIMARY KEY AUTO_INCREMENT,
+Marca VARCHAR(20) NOT NULL,
+Modelo VARCHAR(20) NOT NULL,
+Ano VARCHAR(8) NOT NULL,
+Renavan INT NOT NULL,
+Status BIT NOT NULL,
+Seguradora VARCHAR(15) NOT NULL,
+Apolice VARCHAR(30) NOT NULL,
+Id_Prop INT, 
+FOREIGN KEY(Id_Prop) REFERENCES Proprietario(IdProp)
+);
+
+CREATE TABLE Aluguel(
+IdContrato INT PRIMARY KEY AUTO_INCREMENT,
+Id_Carro INT,
+Id_Cliente INT,
+Data DATE NOT NULL,
+Valor DECIMAL(6,2) NOT NULL,
+FOREIGN KEY(Id_Carro) REFERENCES Carro(IdCarro),
+FOREIGN KEY(Id_Cliente) REFERENCES CLIENTE(IdCliente));
+
+CREATE TABLE Manut(
+IdManutencao INT PRIMARY KEY AUTO_INCREMENT,
+Nome VARCHAR(20) NOT NULL,
+Descricao VARCHAR(80) NOT NULL,
+Valor DECIMAL(7,2) NOT NULL,
+Data DATE NOT NULL,
+Id_Carro INT,
+Id_Contrato INT,
+FOREIGN KEY(Id_Carro) REFERENCES CARRO(IdCarro),
+FOREIGN KEY(Id_Contrato) REFERENCES ALUGUEL(IdContrato));
+
+CREATE TABLE MULTAS(
+IdMulta INT PRIMARY KEY AUTO_INCREMENT,
+Referencia INT NOT NULL,
+Descricao VARCHAR(80) NOT NULL,
+Valor DECIMAL(6,2) NOT NULL,
+Data DATE NOT NULL,
+Pontuacao INT NOT NULL,
+Id_Carro INT,
+Id_Contrato INT,
+FOREIGN KEY(Id_Carro) REFERENCES CARRO(IdCarro),
+FOREIGN KEY(Id_Contrato) REFERENCES ALUGUEL(IdContrato));
+
+
+/*INSERINDO DADOS PARA TESTES*/
+INSERT INTO Proprietario(Nome, Email, Senha, CPF, Endereco, Tel)
+VALUES
+		('Fillipe Martins', 'fillipe-m1@hotmail.com', 'teste', 03271428123, 'Qnl 05 Bloco D Apto 111', 61993459539);
+        
+select * from proprietario;
+
+INSERT INTO Cliente(Nome, Email, Senha, CPF, Endereco, Tel)
+VALUES
+		('Silvana Quadros', 'silvanaquadrosestetica@gmail.com', 'teste', 00000000000, 'QNJ 31 Casa 40', 61991181538);
+        
+select * from cliente;
+
+
+
+/*CONCEDENDO PODERES AS TABELAS CRIADAS*/
+SELECT @@hostname;
+
+GRANT SELECT, UPDATE ON AlugCar.Cliente TO '%'@'DESKTOP-HBRQSKR';
+GRANT ALL PRIVILEGES ON AlugCar.Proprietario TO '%'@'DESKTOP-HBRQSKR';
+
+
